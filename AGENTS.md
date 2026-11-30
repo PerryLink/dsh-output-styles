@@ -6,7 +6,7 @@ Stable rules only — do not add drifting counts or dated measurements here.
 ## Layout
 
 Top-level directories: artifacts/, coverage/, docs/, lib/, locale/, scripts/, src/, styles/, tests/
-Key files: package.json, cordis.patch.yml, tsconfig.json, README.md
+Key files: package.json, cordis.patch.yml, tsconfig.json, AGENTS.md, README.md
 
 Source lives under src/ (or the entry declared in package.json exports); tests live under test/ or tests/.
 
@@ -20,12 +20,12 @@ pnpm run build
 pnpm run lint
 pnpm run typecheck
 pnpm run test
-# no aggregate check yet: add a check script (DSH-CRAFT CR-05)
+pnpm run check
 ```
 
 ## Gate
 
-No aggregate gate is defined yet. Add a `check` script that runs the documented build/typecheck/test/lint chain (DSH-CRAFT CR-05); until then this repository is not C1-compliant. Do not claim a green gate.
+`pnpm run check` is the single aggregate gate. CI runs the same command on push and pull requests. Do not merge or release on a red gate. If a check cannot run locally, say so explicitly and mark it not-run — a skip is never a pass.
 
 ## Invariants
 
