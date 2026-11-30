@@ -26,31 +26,8 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm run typecheck
-      - name: Typecheck (published line)
-        run: pnpm run typecheck:ci
-
-      - name: Unit and integration tests
-        run: pnpm test
-
-      - name: Coverage
-        run: pnpm run test:coverage
-
-      - name: Lint
-        run: pnpm run lint
-
-      - name: README sync (five languages)
-        run: pnpm run check:readmes
-
-      - name: Self-containment check
-        run: pnpm run verify:self-contained
-
-      - name: Build
-        run: pnpm run build
-
-      - name: Verify built artifacts
-        run: pnpm run verify:artifacts
+      - name: Check
+        run: pnpm run check
 
       - name: Pack tarball
         run: pnpm pack --pack-destination artifacts
