@@ -244,7 +244,7 @@
     "@deepseek-ai/dsh-package-manifest": "0.2.2-rc.4"
   },
   "scripts": {
-    "check": "pnpm run lint && pnpm run typecheck && pnpm test",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run typecheck:ci && pnpm run build && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run test:coverage && pnpm run verify:artifacts",
     "build": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\" && tsc -p tsconfig.json --noEmitOnError --pretty false && tsdown && tsdown -c tsdown.client.config.ts && node scripts/fix-dts.mjs && node scripts/bundle-client.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
