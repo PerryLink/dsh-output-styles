@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-output-styles-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-output-styles-hero-zh-light.webp" width="100%" alt="dsh-output-styles 横幅：一次 /style concise 把选择按会话写入 output_style 域；六种内置风格，每次组装都在 order 90 注入当前风格正文并按 maxStyleChars 截断。">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-zh-light.webp" width="100%" alt="dsh-output-styles 横幅：一次 /style concise 把选择按会话写入 output_style 域；六种内置风格，每次组装都在 order 90 注入当前风格正文并按 maxStyleChars 截断。">
 </picture>
 
 # dsh-output-styles
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-output-styles
 
 ## 它是什么
 
-![dsh-output-styles 真实终端运行](docs/assets/dsh-output-styles-demo.gif)
+![dsh-output-styles 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -48,8 +48,8 @@ dsh plugin --profile <name> add dsh-output-styles
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-output-styles-flow-v5-dark.svg">
-    <img src="docs/assets/dsh-output-styles-flow-v5-light.svg" width="100%" alt="dsh-output-styles 结构图：一份风格库同时供给两条通道。提示注入通道——/style 写入 output_style 域（按 sessionId 持久），effectiveStyle() 按 force-for-plugin、会话选择、defaultStyle 依次解析，systemPrompt.section() 在 order 90 注入并按 maxStyleChars 截断，注入原文记为 system/message；检测到核心 outputStyles 时跳过注入（promptInjection: disabled）。渲染导出通道——/transcript 经 output.render/before 瀑布、rules 首个命中与纯 presenter，得到 { original, rendered }，输出 md 或 html，--save 先净化再经审批写盘。两条通道都落在会话日志审计基线上。">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-flow-v5-dark.svg">
+    <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-flow-v5-light.svg" width="100%" alt="dsh-output-styles 结构图：一份风格库同时供给两条通道。提示注入通道——/style 写入 output_style 域（按 sessionId 持久），effectiveStyle() 按 force-for-plugin、会话选择、defaultStyle 依次解析，systemPrompt.section() 在 order 90 注入并按 maxStyleChars 截断，注入原文记为 system/message；检测到核心 outputStyles 时跳过注入（promptInjection: disabled）。渲染导出通道——/transcript 经 output.render/before 瀑布、rules 首个命中与纯 presenter，得到 { original, rendered }，输出 md 或 html，--save 先净化再经审批写盘。两条通道都落在会话日志审计基线上。">
   </picture>
 </p>
 

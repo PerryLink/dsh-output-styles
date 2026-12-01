@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-output-styles-hero-en-dark.webp">
-  <img src="docs/assets/dsh-output-styles-hero-en-light.webp" width="100%" alt="Banner do dsh-output-styles: um /style concise é gravado por sessão no domínio output_style; seis estilos embutidos; cada montagem injeta o corpo do estilo como seção do prompt na ordem 90, truncado em maxStyleChars.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-light.webp" width="100%" alt="Banner do dsh-output-styles: um /style concise é gravado por sessão no domínio output_style; seis estilos embutidos; cada montagem injeta o corpo do estilo como seção do prompt na ordem 90, truncado em maxStyleChars.">
 </picture>
 
 # dsh-output-styles
@@ -42,8 +42,8 @@ dsh plugin --profile <name> add dsh-output-styles
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-output-styles-flow-v5-dark.svg">
-    <img src="docs/assets/dsh-output-styles-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-output-styles: uma única biblioteca de estilos alimenta dois canais. Canal de injeção do prompt — /style grava o domínio output_style (por sessionId), effectiveStyle() resolve force-for-plugin, a seleção da sessão e depois defaultStyle, e systemPrompt.section() injeta na ordem 90 truncando em maxStyleChars; o texto injetado fica como system/message e, se o serviço core outputStyles for detectado, a injeção é ignorada (promptInjection: disabled). Canal de renderização/exportação — /transcript passa pela cascata output.render/before, pela primeira regra de rules e por um presenter puro até { original, rendered }, e sai em md ou html; --save é sanitizado e exige aprovação. Os dois canais fecham sobre a linha de base de auditoria do log de sessão.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-flow-v5-dark.svg">
+    <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-output-styles: uma única biblioteca de estilos alimenta dois canais. Canal de injeção do prompt — /style grava o domínio output_style (por sessionId), effectiveStyle() resolve force-for-plugin, a seleção da sessão e depois defaultStyle, e systemPrompt.section() injeta na ordem 90 truncando em maxStyleChars; o texto injetado fica como system/message e, se o serviço core outputStyles for detectado, a injeção é ignorada (promptInjection: disabled). Canal de renderização/exportação — /transcript passa pela cascata output.render/before, pela primeira regra de rules e por um presenter puro até { original, rendered }, e sai em md ou html; --save é sanitizado e exige aprovação. Os dois canais fecham sobre a linha de base de auditoria do log de sessão.">
   </picture>
 </p>
 
@@ -64,7 +64,7 @@ Tudo o que o modelo vê é reconstruível a partir do registro de sessão: sem n
 
 ### Demonstração
 
-![dsh-output-styles: execução real de terminal](docs/assets/dsh-output-styles-demo.gif)
+![dsh-output-styles: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 
