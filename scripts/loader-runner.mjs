@@ -17,6 +17,8 @@ import { Context } from '@deepseek-ai/cordis'
 import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import { SessionId } from '@deepseek-ai/dsh-session'
+import { buildSessionHeader, checkSessionLog } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -72,7 +74,13 @@ try {
   }
 
   // Authoritative registries carry the plugin's contributions.
-  const session = ctx.sessions.create(SessionId('dsh-output-styles-loader-runner'))
+  const sessionId = SessionId('dsh-output-styles-loader-runner')
+  const sessionData = new ArraySessionData(checkSessionLog(sessionId, buildSessionHeader(sessionId), undefined, undefined, 'snapshot'))
+  const session = ctx.sessions.prepare(sessionData, { mode: 'create' })
+  ctx.effect(function* () {
+    yield ctx.sessions.enter(session)
+    ctx.sessions.announce(session)
+  }, 'loader-runner: createSession')
   const agent = /** @type {any} */ ({ id: session.id, session, options: {} })
   const commandNames = ctx.commands.list(agent).map(entry => entry.name)
   if (!commandNames.includes('style')) {
@@ -106,4 +114,3 @@ try {
 } finally {
   await ctx.fiber.dispose()
 }
-

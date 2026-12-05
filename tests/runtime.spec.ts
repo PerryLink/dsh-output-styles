@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import StorageService from '@deepseek-ai/dsh-storage'
 import * as storageDomain from '@deepseek-ai/dsh-storage-domain'
 import * as storageJson from '@deepseek-ai/dsh-storage-json'
@@ -38,11 +39,15 @@ describe('style resolution and the injected prompt section', () => {
   })
 
   it('fails the load when defaultStyle names no library style', async () => {
-    await expect(createStyleHarness({ defaultStyle: 'nope' })).rejects.toThrow(/defaultStyle "nope"/)
+    let error: unknown
+    try { await createStyleHarness({ defaultStyle: 'nope' }) } catch (caught) { error = caught }
+    expect(error).toBeInstanceOf(Error)
+    expect((error as Error).message).toMatch(/defaultStyle "nope"/)
   })
 
   it('stays pending without the storage domain facility and activates once it appears', async () => {
     const ctx = new Context()
+    await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     const fiber = ctx.plugin(outputStyles)
     expect(fiber.state).toBe(0 /* FiberState.PENDING */)

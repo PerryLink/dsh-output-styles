@@ -6,7 +6,9 @@ import type { Fiber, Volatile } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
 import type { CommandExecution } from '@deepseek-ai/dsh-commands'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { buildSessionHeader, checkSessionLog, SessionId } from '@deepseek-ai/dsh-session'
+import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
 import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import StorageService from '@deepseek-ai/dsh-storage'
@@ -280,11 +282,24 @@ export async function createStyleHarness(
   // references itself. Binding those lets a test commit a value the same way
   // the Loader does.
   const pluginFiber = await ctx.plugin(outputStyles, { stylesDir: stylesDir ?? '', ...config } as never)
+  // Cordis 4.2 activates dynamic `ctx.inject()` children on a later tick; wait
+  // for the /style and /transcript registrations before returning the harness.
+  await new Promise(resolve => setTimeout(resolve, 150))
+  if ((pluginFiber as any).state === 3) throw (pluginFiber as any)._error ?? new Error('output-styles plugin failed to load')
   if (settings !== undefined) settings.bind(pluginFiber.ctx, outputStyles.normalizeConfig(pluginFiber.effectiveConfig ?? pluginFiber.config))
 
-  const makeSession = (id?: string): Session => ctx.sessions.create(
-    id === undefined ? undefined : SessionId(id),
-  )
+  let sessionCounter = 0
+  const makeSession = (id?: string): Session => {
+    const sid = SessionId(id ?? `output-styles-${++sessionCounter}`)
+    const header = buildSessionHeader(sid)
+    const data = new ArraySessionData(checkSessionLog(sid, header, undefined, undefined, 'snapshot'))
+    const session = ctx.sessions.prepare(data, { mode: 'create' })
+    ctx.effect(function* () {
+      yield ctx.sessions.enter(session)
+      ctx.sessions.announce(session)
+    }, 'test: makeSession')
+    return session
+  }
   const agentFor = (session: Session): Agent => ({ session } as unknown as Agent)
   const runStyle = (session: Session, line: string): Promise<CommandExecution | undefined> =>
     ctx.commands.execute(agentFor(session), line, [], new AbortController().signal)

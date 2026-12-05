@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createSystemMessage, createUserMessage } from '@deepseek-ai/dsh-llm'
 import type { ContentBlock } from '@deepseek-ai/dsh-llm'
 import type { SessionEvent } from '@deepseek-ai/dsh-session'
-import { foldSurface } from '@deepseek-ai/dsh-session/surface'
+import { foldSurface } from '@deepseek-ai/dsh-session-store'
 import { conversationLines, toHtml, toMarkdown } from '../src/export.ts'
 import { createStyleHarness } from './harness.ts'
 

@@ -442,7 +442,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
       if (style === undefined || style.keepCodingInstructions) return out
       return {
         ...out,
-        sections: [{ name: STYLE_SECTION_NAME, text: runtime.promptText(agent.session.id) }],
+        sections: [{ name: STYLE_SECTION_NAME, order: resolved.sectionOrder, text: runtime.promptText(agent.session.id) }],
       }
     })
   }

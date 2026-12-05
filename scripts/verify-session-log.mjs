@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
-import SessionStore from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
 import * as persistenceJsonl from '@deepseek-ai/dsh-session-persistence-jsonl'
 import { normalizeReadResult, sessionEvidence, storageUnitPaths } from './session-log-evidence.mjs'
 

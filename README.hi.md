@@ -11,7 +11,13 @@
 
 DeepSeek Harness के लिए Claude Code `outputStyles` का समकक्ष: शैलियाँ Markdown फ़ाइलें हैं, चयन प्रति-सत्र स्थायी रहता है, और हर प्रॉम्प्ट संयोजन पर शैली का मुख्य भाग इंजेक्ट होता है।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+अंतिम सत्यापन: DeepSeek Harness.
+
+अंतिम सत्यापन: DeepSeek Harness.
+
+अंतिम सत्यापन: DeepSeek Harness.
+
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

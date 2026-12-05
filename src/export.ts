@@ -13,7 +13,8 @@
  * @module dsh-output-styles/export
  */
 
-import { deriveEventMessage, foldSurface } from '@deepseek-ai/dsh-session/surface'
+import { deriveEventMessage } from '@deepseek-ai/dsh-session'
+import { foldSurface } from '@deepseek-ai/dsh-session-store'
 import type { SessionEvent } from '@deepseek-ai/dsh-session'
 import type { RendererRegistry, RenderedText } from './renderers.ts'
 

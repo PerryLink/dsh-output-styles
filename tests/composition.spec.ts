@@ -25,7 +25,11 @@ const builtUrl = pathToFileURL(builtEntry).href
 /** One cordis.yml: the storage seam, the prompt/commands services, then the plugin row. */
 function configFor(pluginRow: string, storageRoot: string, configLines: string[] = []): string {
   return [
-    "- name: '@deepseek-ai/dsh-session'",
+    "- id: session",
+    "  name: '@deepseek-ai/dsh-session-store'",
+    "- id: session-data-persisted",
+    "  name: '@deepseek-ai/dsh-session-data-persisted'",
+    "- name: '@deepseek-ai/dsh-session-projection'",
     "- name: '@deepseek-ai/dsh-system-prompt'",
     "- name: '@deepseek-ai/dsh-commands'",
     "- name: '@deepseek-ai/dsh-storage'",
