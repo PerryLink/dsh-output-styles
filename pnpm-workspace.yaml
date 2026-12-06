@@ -10,7 +10,7 @@ allowBuilds:
   koffi: false
 
 minimumReleaseAgeExclude:
-  - '@deepseek-ai/* || 0.2.3-alpha.4'
+  - '@deepseek-ai/*'
   - '@deepseek-ai/cordis-plugin-loader@1.2.0-alpha.3 || 0.2.3-alpha.4'
   - '@deepseek-ai/dsh-agent@0.2.3-alpha.4'
   - '@deepseek-ai/dsh-api-remotes@0.2.3-alpha.4'
