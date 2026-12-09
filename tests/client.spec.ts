@@ -75,15 +75,17 @@ async function makeClient(options?: {
     },
     bind: () => (key: string) => key,
   })
-  ctx.provide('remote', {
-    commands: {
-      execute: (sessionId: string, line: string) => {
-        executes.push({ sessionId, line })
-        return options?.execute?.(sessionId, line)
-          ?? Promise.resolve({ ok: true, value: { result: { kind: 'success', text: 'ok' } } })
-      },
+  const commands = {
+    execute: (sessionId: string, line: string) => {
+      executes.push({ sessionId, line })
+      return options?.execute?.(sessionId, line)
+        ?? Promise.resolve({ ok: true, value: { result: { kind: 'success', text: 'ok' } } })
     },
-  })
+  }
+  ctx.provide('remote', { commands })
+  // The command face is a separate Cordis service (`remote.commands`); the
+  // plugin must declare it, otherwise the proxy rejects `remote.commands.execute`.
+  ctx.provide('remote.commands', commands)
   await ctx.plugin(client)
   return { ctx, decorations, executes, dictionaries }
 }
@@ -91,6 +93,10 @@ async function makeClient(options?: {
 const session: ClientSessionContext = { sessionId: SessionId('s-1') }
 
 describe('dsh-output-styles client picker', () => {
+  it('declares the remote.commands service', () => {
+    expect(client.inject).toContain('remote.commands')
+  })
+
   it('decorates the host /style command with projection-backed options', async () => {
     const { decorations, dictionaries } = await makeClient({ current: 'concise' })
     expect(decorations).toHaveLength(1)
@@ -160,7 +166,9 @@ describe('dsh-output-styles client picker', () => {
     })
     ctx.provide('sessions', { binding: () => undefined })
     ctx.provide('locale', { register: () => () => {}, bind: () => (key: string) => key })
-    ctx.provide('remote', { commands: { execute: async () => ({ ok: true, value: { result: {} } }) } })
+    const commands = { execute: async () => ({ ok: true, value: { result: {} } }) }
+    ctx.provide('remote', { commands })
+    ctx.provide('remote.commands', commands)
     await ctx.plugin(client)
     const decoration = decorations[decorations.length - 1]
     const options = await popupSelect(decoration).options(session, new AbortController().signal)

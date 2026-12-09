@@ -43,6 +43,10 @@ jobs:
       - name: Verify (typecheck + tests + self-contained)
         run: pnpm run verify
 
+      - name: Build
+        # `lib/` is gitignored; a publish must not depend on a test's side effect.
+        run: pnpm run build
+
       - name: Publish to npm
         # A tag push without the secret, or for a version already on the
         # registry (e.g. published manually before the tag), no longer skips

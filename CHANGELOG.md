@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.6] - 2026-12-09
+
+### Fixed
+
+- **Web picker could not execute a selection.** The client plugin now declares the `remote.commands` service (both the module-level `inject` and the scoped `ctx.inject`); selecting a style no longer throws `cannot get property "remote.commands" without inject` (#25). The client test now provides the command face explicitly and asserts the declaration.
+- **Host floor is now the line the runtime actually needs.** `engines.dsh` is `>=0.2.3-alpha.4 <0.3.0-0`: session projections are read through `@deepseek-ai/dsh-session-store`, which first shipped in 0.2.3-alpha.4.
+- **Compatibility tables and `docs/compatibility.md`** now name 0.2.3-alpha.4 and the current cordis range instead of 0.2.2-rc.4.
+
 ## [0.8.3] - 2026-11-05
 
 ### Changed

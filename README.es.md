@@ -363,7 +363,7 @@ Filtrado contra el ecosistema DSH antes del desarrollo (instantánea 2026-08): n
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (adaptado el 2026-11-18): el sobre de sesión conserva su campo ignorable solo para compatibilidad de lectura de logs almacenados — Session.append aún no puede estamparlo, por lo que el comportamiento de la puerta no cambia. Verificado el 2026-11-18 contra el checkout dsh-v0.2.2-rc.4 (cadena de puertas completa + smoke de instalación del perfil). |
+| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (verificado el 2026-12-09): las proyecciones de sesión se leen mediante `@deepseek-ai/dsh-session-store`; cadena de puertas + prueba de instalación de perfil superadas. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Plataformas | Todas (host + cliente web) |
 | Modelo | Cualquiera (inyección en el prompt del sistema) |

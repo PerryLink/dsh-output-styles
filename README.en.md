@@ -359,7 +359,7 @@ Screened against the DSH ecosystem before development (2026-08 snapshot): no `st
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4` (adapted 2026-11-18): the session envelope keeps its ignorable field for stored-log read compatibility only — Session.append still cannot stamp it, so audit-gate behavior is unchanged. Verified 2026-11-18 against the dsh-v0.2.2-rc.4 checkout (full gate chain + profile install smoke). |
+| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (verified 2026-12-09): session projections are read through `@deepseek-ai/dsh-session-store`; full gate chain + profile install smoke passed. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Platforms | All (host + web client) |
 | Model | Any (system-prompt injection) |

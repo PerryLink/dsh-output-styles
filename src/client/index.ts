@@ -27,8 +27,8 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
 /** Client plugin name; keep stable after publishing. */
 export const name = 'dsh-output-styles-client'
 
-/** Required client services: the command surface, the sessions face, the command Remote, and locale. */
-export const inject = ['commandUi', 'locale', 'remote', 'sessions']
+/** Required client services: the command surface, the sessions face, the command Remote (and its command face), and locale. */
+export const inject = ['commandUi', 'locale', 'remote', 'remote.commands', 'sessions']
 
 /** Dictionary namespace owned by this plugin. */
 const NS = 'style'
@@ -99,7 +99,7 @@ export function apply(ctx: ClientContext): void {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-output-styles: style dictionaries')
   const t = ctx.locale.bind(NS)
 
-  ctx.inject(['commandUi', 'remote', 'sessions'], (scope: ClientContext) => {
+  ctx.inject(['commandUi', 'remote', 'remote.commands', 'sessions'], (scope: ClientContext) => {
     const commandUi = scope.get('commandUi') as CommandUiContract
     // The client sessions service is read through the local structural
     // contract above: its owner package changed across harness lines while
