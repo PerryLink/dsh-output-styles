@@ -9,6 +9,7 @@ import type { CommandExecution } from '@deepseek-ai/dsh-commands'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import { buildSessionHeader, checkSessionLog, SessionId } from '@deepseek-ai/dsh-session'
 import { ArraySessionData } from '@deepseek-ai/dsh-session-data'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import type { Session, SessionEvent } from '@deepseek-ai/dsh-session'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import StorageService from '@deepseek-ai/dsh-storage'
@@ -254,6 +255,9 @@ export async function createStyleHarness(
   const ctx = new Context()
   const storageRoot = mkdtempSync(join(tmpdir(), 'dsh-output-styles-'))
   await ctx.plugin(SessionStore)
+  // 0.3: array data binds the creating `sessionData` service and the
+  // projection registry injects it; mount the provider before both.
+  await ctx.plugin(PersistedSessionDataService)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(CommandRuntime)
   await ctx.plugin(StorageService)
@@ -292,7 +296,9 @@ export async function createStyleHarness(
   const makeSession = (id?: string): Session => {
     const sid = SessionId(id ?? `output-styles-${++sessionCounter}`)
     const header = buildSessionHeader(sid)
-    const data = new ArraySessionData(checkSessionLog(sid, header, undefined, undefined, 'snapshot'))
+    const sessionData = ctx.get('sessionData')
+    if (sessionData === undefined) throw new Error('harness: makeSession requires the sessionData service')
+    const data = new ArraySessionData(checkSessionLog(sid, header, undefined, undefined, 'snapshot'), sessionData)
     const session = ctx.sessions.prepare(data, { mode: 'create' })
     ctx.effect(function* () {
       yield ctx.sessions.enter(session)

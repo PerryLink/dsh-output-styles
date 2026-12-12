@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { SessionLogOffset } from '@deepseek-ai/dsh-session'
 import * as outputStyles from '../src/index.ts'
 import { createStyleHarness } from './harness.ts'
 
@@ -108,14 +107,18 @@ describe('style session projection', () => {
     await harness.dispose()
   })
 
-  it('registers a unit whose state stays plain JSON (checkpoint round-trip)', async () => {
+  it('registers a unit whose state stays plain JSON (checkpoint rows)', async () => {
     const harness = await createStyleHarness()
     const session = harness.makeSession()
     await harness.runStyle(session, '/style concise')
-    const checkpoint = harness.ctx.sessionProjections.checkpoint(session)
-    expect(checkpoint['style']).toMatchObject({ ver: 2, val: { current: 'concise', pending: null } })
-    const restored = harness.ctx.sessionProjections.restore(checkpoint, session.snapshotEvents(), SessionLogOffset(0), session.header, session.inheritedEventCount)
-    expect(restored.snapshot.values.style?.currentValue).toBe('concise')
+    // 0.3 removed registry.checkpoint()/restore(): the folded state is read from
+    // the data State Map (guide session-state-map steps 3 and 5) and a stored row
+    // is `{ ver, seq, val }` with plain-JSON `val`.
+    const folded = session.readonlyView().getStates()
+    const row = { ver: folded.meta.style?.stateVersion, seq: folded.meta.style?.seq, val: folded.states.style }
+    expect(row.ver).toBe(2)
+    expect(row.val).toMatchObject({ current: 'concise', pending: null })
+    expect(JSON.parse(JSON.stringify(row))).toEqual(row)
     await harness.dispose()
   })
 })

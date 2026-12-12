@@ -7,13 +7,13 @@
 
 # dsh-output-styles
 
-Current version `0.8.6`.
+Current version `0.8.7`.
 
 **Switch the model's output style at runtime — one `/style concise` and every reply from now on is terse.**
 
 The Claude Code `outputStyles` equivalent for DeepSeek Harness: styles are Markdown files, the choice is persisted per session, and the body is injected at every prompt assembly.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

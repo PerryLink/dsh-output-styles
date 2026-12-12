@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { Context } from '@deepseek-ai/cordis'
+import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import StorageService from '@deepseek-ai/dsh-storage'
 import * as storageDomain from '@deepseek-ai/dsh-storage-domain'
@@ -47,6 +48,9 @@ describe('style resolution and the injected prompt section', () => {
 
   it('stays pending without the storage domain facility and activates once it appears', async () => {
     const ctx = new Context()
+    // 0.3: the registry injects `sessionData`; mount the provider so the only
+    // missing facility below is the storage domain this case exercises.
+    await ctx.plugin(PersistedSessionDataService)
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(SystemPrompt)
     const fiber = ctx.plugin(outputStyles)
