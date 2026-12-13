@@ -32,6 +32,12 @@
 
 ## [Unreleased]
 
+## [0.8.11] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real Web UI screenshot** instead of an illustrative banner — `docs/assets/dsh-output-styles-style-picker-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI: typing `/style` in a real session's composer opens this plugin's `commandUi.decorate` popupSelect picker (the default off row plus the six built-in styles); selecting `concise` really wrote `switched to concise` to the session, and the reopened picker shows `concise` checked as the current value. `capture.json` and `screenshots.json` record the capture as `real: true` together with the generation command, selectors and assertions. The old hero banner, flow diagrams and demo images stay in `docs/assets/` for external deep links. No code/API change.
+
 ## [0.8.10] - 2026-12-13
 
 ### Changed

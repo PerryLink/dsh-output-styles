@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-zh-light.webp" width="100%" alt="dsh-output-styles 横幅：一次 /style concise 把选择按会话写入 output_style 域；六种内置风格，每次组装都在 order 90 注入当前风格正文并按 maxStyleChars 截断。">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-style-picker-2026-12-13.png" width="100%" alt="dsh-output-styles 真实截图：DSH Web UI 中输入 /style 打开的样式选择器，列出「关闭（默认）」与六种内置输出风格，concise 一行显示当前值勾选">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：在真实会话的输入框里输入 <code>/style</code> 打开插件的 popupSelect 选择器；先选择 <code>concise</code>（会话里真实写入 <code>switched to concise</code>），再次打开选择器时 <code>concise</code> 行显示当前值勾选。命令与选择都在 Web UI 中真实执行，非示意图。</sub>
 
 # dsh-output-styles
 
-当前版本 `0.8.10`。
+当前版本 `0.8.11`。
 
 **在运行时切换模型的输出风格——一次 `/style concise`，之后每条回复都简洁。**
 

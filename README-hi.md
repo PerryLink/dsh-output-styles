@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-light.webp" width="100%" alt="dsh-output-styles बैनर: एक /style concise सत्र के अनुसार output_style डोमेन में सहेजा जाता है; छह अंतर्निहित शैलियाँ; हर संयोजन में शैली का मुख्य भाग order 90 पर सिस्टम प्रॉम्प्ट अनुभाग के रूप में जोड़ा जाता है और maxStyleChars पर काटा जाता है।">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-style-picker-2026-12-13.png" width="100%" alt="dsh-output-styles वास्तविक स्क्रीनशॉट: DSH Web UI में /style से खुला स्टाइल चयनकर्ता, जिसमें डिफ़ॉल्ट पंक्ति और छह अंतर्निहित आउटपुट स्टाइल सूचीबद्ध हैं, और concise पर वर्तमान मान चिह्नित है">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): वास्तविक सत्र के इनपुट में <code>/style</code> लिखने पर प्लगइन का popupSelect चयनकर्ता खुलता है; <code>concise</code> चुनने पर (सत्र में वास्तव में <code>switched to concise</code> दर्ज हुआ), दोबारा खोलने पर <code>concise</code> पंक्ति वर्तमान मान के रूप में चिह्नित दिखती है। कमांड और चयन दोनों Web UI में वास्तव में निष्पादित हुए। कोई mockup नहीं।</sub>
 
 # dsh-output-styles
 

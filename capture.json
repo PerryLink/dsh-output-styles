@@ -14,5 +14,39 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The README hero is now a REAL command-picker screenshot captured from the live DeepSeek Harness dsh-v0.3.0-rc.1 Web UI by the toolview capture pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): the plugin/action is driven in a real isolated profile, rendered by the host and captured with Playwright 1440x900.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-output-styles-style-picker-2026-12-13.png",
+      "kind": "command-picker",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T15:09:52Z",
+      "viewport": "1440x900",
+      "browser": "Chromium 149.0.7827.55 headless via Playwright 1.61.1 (--no-sandbox)",
+      "capture_pipeline": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "generation_command": "DSH_HOME=<isolated mktemp dir> dsh web --no-open --port 3527\nPlaywright 1440x900 --no-sandbox: open a real session -> type /style in the composer -> pick the `style` command -> the popupSelect picker opens -> select concise (real command run: \"switched to concise\") -> reopen /style -> screenshot the 7-row picker with the current value checked",
+      "selectors": {
+        "composer": "[role=\"textbox\"]",
+        "command_menu": "[role=\"listbox\"] (option title `style`)",
+        "style_picker": "[role=\"listbox\"] after selecting the `style` command",
+        "style_option": "[role=\"option\"]"
+      },
+      "assertions": [
+        "typing /style in the composer opens a command menu listing `style` — \"Switch the model output style for this session\"",
+        "selecting it opens the popupSelect picker with 7 rows: 关闭（默认）+ concise, explanatory, formal, learning, proactive, step-by-step",
+        "choosing concise really executed the command: the conversation shows `style · switched to concise`",
+        "reopening /style shows 7 options and concise carries the current-value checkmark",
+        "page errors == 0"
+      ],
+      "image_sha256": "cb53111956d81ff20d4cd62fa98fdc2f12f71245e765f363b958fa67fdc6332d",
+      "image_bytes": 104074,
+      "alt": "dsh-output-styles real screenshot: the /style popup picker in the DSH Web UI with the current value checked on concise",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the dsh-output-styles client's popupSelect picker for /style — the default off row plus the six built-in styles — after a real selection wrote `switched to concise` to the session and the reopened picker checks the current value. Not a mockup.",
+      "session_id": "toolview-dsh-warranty-calc-20261213",
+      "session_note": "The conversation in the background is the toolview warranty_calc fixture session (dsh-warranty-calc) opened in the same isolated profile; it provides a live session context for the composer — the /style command and selection are executed against this real session."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-output-styles-style-picker-2026-12-13.png"
 }

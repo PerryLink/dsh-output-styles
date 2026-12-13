@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-light.webp" width="100%" alt="Banner de dsh-output-styles: un /style concise se guarda por sesión en el dominio output_style; seis estilos integrados; cada ensamblado inyecta el cuerpo del estilo como sección del prompt en el orden 90, truncado a maxStyleChars.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-style-picker-2026-12-13.png" width="100%" alt="dsh-output-styles captura real: el selector de /style abierto en la interfaz web de DeepSeek Harness, con la fila predeterminada y los seis estilos de salida integrados, y el valor actual marcado en concise">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): al escribir <code>/style</code> en el campo de una sesión real se abre el selector popupSelect del plugin; tras elegir <code>concise</code> (la sesión registró realmente <code>switched to concise</code>), al reabrir el selector la fila <code>concise</code> aparece marcada como valor actual. Tanto el comando como la selección se ejecutaron realmente en la interfaz web. No es un mockup.</sub>
 
 # dsh-output-styles
 

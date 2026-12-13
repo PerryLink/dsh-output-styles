@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-hero-en-light.webp" width="100%" alt="dsh-output-styles banner: one /style concise is persisted per session in the output_style domain; six built-in styles; every assembly injects the current style body as a system prompt section at order 90, truncated at maxStyleChars.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-style-picker-2026-12-13.png" width="100%" alt="dsh-output-styles real screenshot: the /style picker opened in the DSH Web UI, listing the default off row and the six built-in output styles, with the current value checked on concise">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): typing <code>/style</code> in a real session's composer opens the plugin's popupSelect picker; after picking <code>concise</code> (the session really recorded <code>switched to concise</code>), reopening the picker shows <code>concise</code> checked as the current value. Both the command and the selection were really executed in the Web UI. Not a mockup.</sub>
 
 # dsh-output-styles
 
-Current version `0.8.10`.
+Current version `0.8.11`.
 
 **Switch the model's output style at runtime — one `/style concise` and every reply from now on is terse.**
 
