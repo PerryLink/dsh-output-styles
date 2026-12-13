@@ -8,15 +8,11 @@
 
 # dsh-output-styles
 
+वर्तमान संस्करण `0.8.11`।
+
 **रनटाइम पर मॉडल की आउटपुट शैली बदलें — एक `/style concise` और इसके बाद हर उत्तर संक्षिप्त।**
 
 DeepSeek Harness के लिए Claude Code `outputStyles` का समकक्ष: शैलियाँ Markdown फ़ाइलें हैं, चयन प्रति-सत्र स्थायी रहता है, और हर प्रॉम्प्ट संयोजन पर शैली का मुख्य भाग इंजेक्ट होता है।
-
-अंतिम सत्यापन: DeepSeek Harness.
-
-अंतिम सत्यापन: DeepSeek Harness.
-
-अंतिम सत्यापन: DeepSeek Harness.
 
 अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 

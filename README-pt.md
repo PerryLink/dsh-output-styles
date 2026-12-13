@@ -8,15 +8,11 @@
 
 # dsh-output-styles
 
+Versão atual `0.8.11`.
+
 **Troque o estilo de saída do modelo em tempo de execução: um `/style concise` e todas as respostas passam a ser concisas.**
 
 O equivalente de `outputStyles` do Claude Code para o DeepSeek Harness: os estilos são arquivos Markdown, a escolha é persistida por sessão e o corpo é injetado em cada montagem do prompt.
-
-Última verificação: DeepSeek Harness.
-
-Última verificação: DeepSeek Harness.
-
-Última verificação: DeepSeek Harness.
 
 Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
