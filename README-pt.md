@@ -70,9 +70,9 @@ Tudo o que o modelo vê é reconstruível a partir do registro de sessão: sem n
 
 ### Demonstração
 
-![dsh-output-styles: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-demo.gif)
+![dsh-output-styles: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ```text
 You > /style

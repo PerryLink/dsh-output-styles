@@ -7,7 +7,7 @@
 
 # dsh-output-styles
 
-Current version `0.8.9`.
+Current version `0.8.10`.
 
 **Switch the model's output style at runtime — one `/style concise` and every reply from now on is terse.**
 
@@ -66,9 +66,9 @@ Everything the model sees is reconstructable from the session log — no new ses
 
 ### Demo
 
-![dsh-output-styles: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-demo.gif)
+![dsh-output-styles: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-output-styles/main/docs/assets/dsh-output-styles-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ```text
 You > /style
