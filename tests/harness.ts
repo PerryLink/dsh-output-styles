@@ -141,13 +141,16 @@ export class FakeFileSystem {
   readonly root: string
   /** Written contents keyed by the resolved path string. */
   readonly written = new Map<string, string>()
+  /** Options passed to each resolve call, in order. */
+  readonly resolveOptions: Array<{ cwd?: string; signal?: AbortSignal } | undefined> = []
 
   constructor() {
     this.root = mkdtempSync(join(tmpdir(), 'dsh-output-styles-fs-'))
   }
 
   /** Resolve a path to a stable target token (the raw path string). */
-  async resolve(path: string): Promise<{ path: string }> {
+  async resolve(path: string, options?: { cwd?: string; signal?: AbortSignal }): Promise<{ path: string }> {
+    this.resolveOptions.push(options)
     return { path }
   }
 
@@ -221,7 +224,7 @@ export class FakeSessionQuery {
   approval?: FakeApproval
   /** The composed session-query fake, when `options.sessionQuery` was requested. */
   sessionQuery?: FakeSessionQuery
-  makeSession(id?: string): Session
+  makeSession(id?: string, cwd?: string): Session
   agentFor(session: Session): Agent
   /** Execute one `/style` line against a session through the real command registry. */
   runStyle(session: Session, line: string): Promise<CommandExecution | undefined>
@@ -293,9 +296,9 @@ export async function createStyleHarness(
   if (settings !== undefined) settings.bind(pluginFiber.ctx, outputStyles.normalizeConfig(pluginFiber.effectiveConfig ?? pluginFiber.config))
 
   let sessionCounter = 0
-  const makeSession = (id?: string): Session => {
+  const makeSession = (id?: string, cwd?: string): Session => {
     const sid = SessionId(id ?? `output-styles-${++sessionCounter}`)
-    const header = buildSessionHeader(sid)
+    const header = buildSessionHeader(sid, cwd === undefined ? undefined : { cwd })
     const sessionData = ctx.get('sessionData')
     if (sessionData === undefined) throw new Error('harness: makeSession requires the sessionData service')
     const data = new ArraySessionData(checkSessionLog(sid, header, undefined, undefined, 'snapshot'), sessionData)

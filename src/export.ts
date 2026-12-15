@@ -190,10 +190,33 @@ export function sanitizeText(text: string): string {
  */
 export function lineToMarkdown(line: ExportLine): string {
   if (line.tool !== undefined) {
-    return `### \`${line.tool}\`\n\n\`\`\`text\n${line.text}\n\`\`\``
+    const fence = '`'.repeat(Math.max(3, longestBacktickRun(line.text) + 1))
+    return `### ${inlineCode(line.tool)}\n\n${fence}text\n${line.text}\n${fence}`
   }
   const heading = line.role === 'user' ? '## User' : '## Assistant'
   return `${heading}\n\n${line.text}`
+}
+
+/** Longest contiguous backtick run in a string. */
+function longestBacktickRun(text: string): number {
+  let longest = 0
+  let current = 0
+  for (const ch of text) {
+    if (ch === '`') {
+      current += 1
+      if (current > longest) longest = current
+    } else {
+      current = 0
+    }
+  }
+  return longest
+}
+
+/** Inline Markdown code span that cannot be broken by backticks in the content. */
+function inlineCode(text: string): string {
+  const ticks = '`'.repeat(longestBacktickRun(text) + 1)
+  const pad = text.startsWith('`') || text.endsWith('`') ? ' ' : ''
+  return `${ticks}${pad}${text}${pad}${ticks}`
 }
 
 /** Build the complete Markdown document for a set of lines. */

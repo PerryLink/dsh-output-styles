@@ -8,7 +8,7 @@
 
 # dsh-output-styles
 
-Versión actual `0.8.11`.
+Versión actual `0.8.12`.
 
 **Cambia el estilo de salida del modelo en tiempo de ejecución: un `/style concise` y todas las respuestas pasan a ser concisas.**
 
@@ -19,7 +19,7 @@ El equivalente de `outputStyles` de Claude Code para DeepSeek Harness: los estil
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.3-alpha.4%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-output-styles?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-output-styles)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-output-styles/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-output-styles/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -335,7 +335,7 @@ No. Los estilos se aplican solo a la conversación principal; las sesiones de su
 
 ## Interoperabilidad con otros plugins DSH
 
-Verificado contra **DSH `0.2.0-rc.2`** (el runtime para el que se publica este README) y el conjunto de plugins con más estrellas sondeado el 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.1`** (el runtime para el que se publica este README) y el conjunto de plugins con más estrellas sondeado el 2026-10-05.
 
 Este plugin **no interfiere** con otros plugins, incluidos los de más estrellas:
 
@@ -360,7 +360,7 @@ Filtrado contra el ecosistema DSH antes del desarrollo (instantánea 2026-08): n
 
 | Superficie | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (verificado el 2026-12-09): las proyecciones de sesión se leen mediante `@deepseek-ai/dsh-session-store`; cadena de puertas + prueba de instalación de perfil superadas. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado el 2026-12-12): las proyecciones de sesión se leen mediante `@deepseek-ai/dsh-session-store`; cadena de puertas + prueba de instalación de perfil superadas. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Plataformas | Todas (host + cliente web) |
 | Modelo | Cualquiera (inyección en el prompt del sistema) |

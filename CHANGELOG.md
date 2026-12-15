@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.12] - 2026-12-15
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies aligned to the 0.3 line.
+- Docs: add the missing `current version` line to README-es/pt/hi (`0.8.11`, matching `package.json`); remove 9 duplicate `DeepSeek Harness.` verification-stamp leftovers, keeping the single `dsh-v0.3.0-rc.1` (2026-12-12) line per README.
+
 ## [0.8.6] - 2026-12-09
 
 ### Fixed
@@ -29,12 +36,6 @@
 ### Changed
 
 - Add a 1280×720 hero and a 960×540, 4-second terminal GIF rendered from the test run; `screenshots.json` is an object array and `capture.json` records the command.
-
-## [Unreleased]
-
-### Fixed
-
-- Docs: add the missing `current version` line to README-es/pt/hi (`0.8.11`, matching `package.json`); remove 9 duplicate `DeepSeek Harness.` verification-stamp leftovers, keeping the single `dsh-v0.3.0-rc.1` (2026-12-12) line per README.
 
 ## [0.8.11] - 2026-12-13
 

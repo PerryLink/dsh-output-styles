@@ -126,6 +126,12 @@ describe('export document builders', () => {
     expect(toMarkdown([])).toContain('_No messages yet._')
   })
 
+  it('chooses a longer fence when tool output contains triple backticks', () => {
+    const md = toMarkdown([{ role: 'tool', tool: 'bash', text: 'echo ```x```' }])
+    expect(md).toContain('````text\necho ```x```\n````')
+    expect(toMarkdown([{ role: 'tool', tool: 'ba`sh', text: 'ok' }])).toContain('### ``ba`sh``')
+  })
+
   it('renders sanitized HTML', () => {
     const html = toHtml(lines)
     expect(html).toContain('&lt;ok&gt;')

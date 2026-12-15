@@ -112,6 +112,20 @@ describe('/transcript --save integration', () => {
     await harness.dispose()
   })
 
+  it('resolves --save relative paths against the calling session workspace, not the host cwd', async () => {
+    const fs = new FakeFileSystem()
+    const harness = await createStyleHarness({}, undefined, { fs, approval: new FakeApproval('allowed-once') })
+    const session = harness.makeSession('save-cwd', fs.root)
+    session.append('user/message', createUserMessage({
+      content: [{ type: 'text', text: 'hello' }],
+      source: { kind: 'user' },
+    }), { surfaceOp: 'append' })
+    const execution = await harness.runExport(session, '/transcript md --save out.md')
+    expect(execution?.result).toMatchObject({ kind: 'success' })
+    expect(fs.resolveOptions.at(-1)?.cwd).toBe(fs.root)
+    await harness.dispose()
+  })
+
   it('denies the write when the approval service rejects', async () => {
     const fs = new FakeFileSystem()
     const harness = await createStyleHarness({}, undefined, { fs, approval: new FakeApproval('rejected') })

@@ -8,7 +8,7 @@
 
 # dsh-output-styles
 
-वर्तमान संस्करण `0.8.11`।
+वर्तमान संस्करण `0.8.12`।
 
 **रनटाइम पर मॉडल की आउटपुट शैली बदलें — एक `/style concise` और इसके बाद हर उत्तर संक्षिप्त।**
 
@@ -19,7 +19,7 @@ DeepSeek Harness के लिए Claude Code `outputStyles` का समकक
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.3-alpha.4%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-output-styles?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-output-styles)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-output-styles/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-output-styles/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -336,7 +336,7 @@ unknown output style "nope" (available: concise, explanatory, formal, learning, 
 
 ## अन्य DSH प्लगइनों के साथ इंटरऑपरेबिलिटी
 
-**DSH `0.2.0-rc.2`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
+**DSH `0.3.0-rc.1`** (यह README जिस रनटाइम के लिए है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
 
 यह प्लगइन अन्य प्लगइनों में **हस्तक्षेप नहीं करता**, जिनमें व्यापक रूप से स्थापित उच्च-स्टार प्लगइन भी शामिल हैं:
 
@@ -361,7 +361,7 @@ unknown output style "nope" (available: concise, explanatory, formal, learning, 
 
 | सतह | स्थिति |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-09 को सत्यापित): सत्र प्रोजेक्शन `@deepseek-ai/dsh-session-store` से पढ़े जाते हैं; पूर्ण गेट श्रृंखला + प्रोफ़ाइल इंस्टॉल स्मोक पास। |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12 को सत्यापित): सत्र प्रोजेक्शन `@deepseek-ai/dsh-session-store` से पढ़े जाते हैं; पूर्ण गेट श्रृंखला + प्रोफ़ाइल इंस्टॉल स्मोक पास। |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | प्लेटफ़ॉर्म | सभी (host + वेब क्लाइंट) |
 | मॉडल | कोई भी (सिस्टम-प्रॉम्प्ट इंजेक्शन) |

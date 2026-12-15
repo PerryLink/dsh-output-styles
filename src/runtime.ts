@@ -594,6 +594,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
             input.save,
             sanitizeText(document.text),
             signal,
+            agent?.session?.header?.cwd,
           )
           if (saved.kind === 'error') return { kind: 'error', text: saved.text }
           return { kind: 'success', text: `saved ${input.format} export to ${saved.path}` }
@@ -690,6 +691,8 @@ export type ExportSaveResult =
  * @param path - the workspace path to write.
  * @param content - the sanitized document text.
  * @param signal - the command's abort signal, forwarded to approval and resolve.
+ * @param cwd - the calling session's workspace root; relative paths resolve
+ *   against it (the fs service otherwise falls back to the host process cwd).
  * @returns the written path, or a structured failure.
  */
 export async function saveExportFile(
@@ -699,6 +702,7 @@ export async function saveExportFile(
   path: string,
   content: string,
   signal?: AbortSignal,
+  cwd?: string,
 ): Promise<ExportSaveResult> {
   if (approval === undefined) {
     return {
@@ -748,7 +752,10 @@ export async function saveExportFile(
       text: 'dsh-output-styles: /transcript --save requires an fs service (compose @deepseek-ai/dsh-fs); nothing was written',
     }
   }
-  const target = await fs.resolve(path, signal === undefined ? undefined : { signal })
+  const resolveOpts: { cwd?: string; signal?: AbortSignal } = {}
+  if (cwd !== undefined) resolveOpts.cwd = cwd
+  if (signal !== undefined) resolveOpts.signal = signal
+  const target = await fs.resolve(path, Object.keys(resolveOpts).length === 0 ? undefined : resolveOpts)
   await fs.writeText(target, content)
   return { kind: 'written', path }
 }
