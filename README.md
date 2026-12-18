@@ -8,13 +8,13 @@
 
 # dsh-output-styles
 
-当前版本 `0.8.12`。
+当前版本 `0.8.13`。
 
 **在运行时切换模型的输出风格——一次 `/style concise`，之后每条回复都简洁。**
 
 DeepSeek Harness 的 Claude Code `outputStyles` 等价实现：风格写成 Markdown 文件，选择按会话持久化，并在每次提示组装时注入。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -335,7 +335,7 @@ profile patch 覆盖示例：
 
 ## 与其他 DSH 插件的互操作性
 
-已对照 **DSH `0.3.0-rc.1`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
+已对照 **DSH `0.3.0-rc.4`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
 
 本插件**不干扰**其他插件，包括广泛安装的高星插件：
 
@@ -360,7 +360,7 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12 已核验）：会话投影经 `@deepseek-ai/dsh-session-store` 读取；完整门禁链 + profile 安装冒烟通过。 |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18 已核验）：会话投影经 `@deepseek-ai/dsh-session-store` 读取；完整门禁链 + profile 安装冒烟通过。 |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | 平台 | 全部（host + Web 客户端） |
 | 模型 | 任意（系统提示注入） |

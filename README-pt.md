@@ -8,13 +8,13 @@
 
 # dsh-output-styles
 
-Versão atual `0.8.12`.
+Versão atual `0.8.13`.
 
 **Troque o estilo de saída do modelo em tempo de execução: um `/style concise` e todas as respostas passam a ser concisas.**
 
 O equivalente de `outputStyles` do Claude Code para o DeepSeek Harness: os estilos são arquivos Markdown, a escolha é persistida por sessão e o corpo é injetado em cada montagem do prompt.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -335,7 +335,7 @@ Não. Os estilos se aplicam apenas à conversa principal; sessões de subagente 
 
 ## Interoperabilidade com outros plugins DSH
 
-Verificado contra **DSH `0.3.0-rc.1`** (o runtime para o qual este README é publicado) e o conjunto de plugins com mais estrelas sondado em 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.4`** (o runtime para o qual este README é publicado) e o conjunto de plugins com mais estrelas sondado em 2026-10-05.
 
 Este plugin **não interfere** em outros plugins, incluindo os de mais estrelas:
 
@@ -360,7 +360,7 @@ Filtrado contra o ecossistema DSH antes do desenvolvimento (instantâneo de 2026
 
 | Superfície | Estado |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verificado em 2026-12-12): as projeções de sessão são lidas via `@deepseek-ai/dsh-session-store`; cadeia de gates + smoke de instalação de perfil aprovados. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4` (verificado em 2026-12-18): as projeções de sessão são lidas via `@deepseek-ai/dsh-session-store`; cadeia de gates + smoke de instalação de perfil aprovados. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Plataformas | Todas (host + cliente web) |
 | Modelo | Qualquer (injeção no prompt do sistema) |

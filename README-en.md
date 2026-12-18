@@ -8,13 +8,13 @@
 
 # dsh-output-styles
 
-Current version `0.8.12`.
+Current version `0.8.13`.
 
 **Switch the model's output style at runtime — one `/style concise` and every reply from now on is terse.**
 
 The Claude Code `outputStyles` equivalent for DeepSeek Harness: styles are Markdown files, the choice is persisted per session, and the body is injected at every prompt assembly.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -335,7 +335,7 @@ No. Styles apply to the main conversation; subagent sessions keep their own prom
 
 ## Interoperability with other DSH plugins
 
-Verified against **DSH `0.3.0-rc.1`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
+Verified against **DSH `0.3.0-rc.4`** (the runtime this README ships for) and the high-star plugin set surveyed on 2026-10-05.
 
 This plugin **does not interfere** with other plugins, including the widely installed high-star ones:
 
@@ -360,7 +360,7 @@ Screened against the DSH ecosystem before development (2026-08 snapshot): no `st
 
 | Surface | Status |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.3.0-rc.1` (verified 2026-12-12): session projections are read through `@deepseek-ai/dsh-session-store`; full gate chain + profile install smoke passed. |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4` (verified 2026-12-18): session projections are read through `@deepseek-ai/dsh-session-store`; full gate chain + profile install smoke passed. |
 | Node | `^22.19.0 \|\| >=24.9.0` |
 | Platforms | All (host + web client) |
 | Model | Any (system-prompt injection) |
