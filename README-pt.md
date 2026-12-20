@@ -8,7 +8,7 @@
 
 # dsh-output-styles
 
-Versão atual `0.8.13`.
+Versão atual `0.8.14`.
 
 **Troque o estilo de saída do modelo em tempo de execução: um `/style concise` e todas as respostas passam a ser concisas.**
 

@@ -8,7 +8,7 @@
 
 # dsh-output-styles
 
-Current version `0.8.13`.
+Current version `0.8.14`.
 
 **Switch the model's output style at runtime — one `/style concise` and every reply from now on is terse.**
 
