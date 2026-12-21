@@ -12,7 +12,7 @@
 # the config the rc.6 schemas require (root for storage-json, backend for
 # storage-domain) — without it the rows fail their config validation.
 - insert:
-    - id: output-styles
+    - id: perrylink-output-styles
       name: 'dsh-output-styles'
       # config:                     # schema defaults shown for reference
       #   stylesDir: []             # [] = bundled styles/ only (lowest priority)
