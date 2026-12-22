@@ -117,6 +117,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.8.16] - 2026-12-23
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## [0.8.15] - 2026-12-21
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
