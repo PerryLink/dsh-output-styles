@@ -66,11 +66,11 @@
   ],
   "keywords": [
     "deepseek-harness",
-    "dsh",
     "dsh-plugin",
     "output-style",
     "output-styles",
-    "claude-code"
+    "claude-code",
+    "system-prompt"
   ],
   "dsh": {
     "manifestVersion": 1,
