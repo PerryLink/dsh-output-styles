@@ -85,7 +85,7 @@ async function makeClient(options?: {
   ctx.provide('remote', { commands })
   // The command face is a separate Cordis service (`remote.commands`); the
   // plugin must declare it, otherwise the proxy rejects `remote.commands.execute`.
-  ctx.provide('remote.commands', commands)
+  ctx.provide('remote:commands', commands)
   await ctx.plugin(client)
   return { ctx, decorations, executes, dictionaries }
 }
@@ -94,7 +94,7 @@ const session: ClientSessionContext = { sessionId: SessionId('s-1') }
 
 describe('dsh-output-styles client picker', () => {
   it('declares the remote.commands service', () => {
-    expect(client.inject).toContain('remote.commands')
+    expect(client.inject).toContain('remote:commands')
   })
 
   it('decorates the host /style command with projection-backed options', async () => {
@@ -168,7 +168,7 @@ describe('dsh-output-styles client picker', () => {
     ctx.provide('locale', { register: () => () => {}, bind: () => (key: string) => key })
     const commands = { execute: async () => ({ ok: true, value: { result: {} } }) }
     ctx.provide('remote', { commands })
-    ctx.provide('remote.commands', commands)
+    ctx.provide('remote:commands', commands)
     await ctx.plugin(client)
     const decoration = decorations[decorations.length - 1]
     const options = await popupSelect(decoration).options(session, new AbortController().signal)
