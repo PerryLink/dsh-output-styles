@@ -33,6 +33,13 @@ declare module '@deepseek-ai/dsh-llm' {
   }
 }
 
+// DSH 0.4.0-alpha.3 / 0.4.0-rc.1 moved MessageSourceMap augmentation to '@deepseek-ai/dsh-llm/types'.
+declare module '@deepseek-ai/dsh-llm/types' {
+  interface MessageSourceMap {
+    'dsh-output-styles': { kind: 'dsh-output-styles' } & ContextFormed
+  }
+}
+
 /**
  * Provenance marker stored with every selection record. It states who wrote
  * the record, so a session's style choice can be attributed to this plugin

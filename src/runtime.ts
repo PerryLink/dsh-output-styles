@@ -334,12 +334,11 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // closes the handle immediately instead of leaking it into a disposed
   // effect registration (which would throw INACTIVE_EFFECT and lose the
   // close forever).
+  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
   let opened: Domain<typeof OUTPUT_STYLE_DOMAIN> | undefined
-  ctx.effect(() => () => {
-    void opened?.close()
-  }, 'dsh-output-styles: storage domain close')
+  ctx.effect(() => () => { void opened?.close() }, 'dsh-output-styles: storage domain close')
   const domain = await storageDomain.open(OUTPUT_STYLE_DOMAIN)
-  if (ctx.fiber.uid === null) {
+  if (ctx.fiber.uid === null || fiber?.signal?.aborted) {
     await domain.close()
     return
   }
@@ -352,6 +351,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   if (resolved.watchStyles) {
     let timer: NodeJS.Timeout | undefined
     const reload = (): void => {
+      if (fiber?.signal?.aborted) return
       try {
         const next = loadStyleLibrary(
           resolved.stylesDirs,
