@@ -334,11 +334,11 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // closes the handle immediately instead of leaking it into a disposed
   // effect registration (which would throw INACTIVE_EFFECT and lose the
   // close forever).
-  const fiber = (ctx as { fiber?: { uid?: number | null; signal?: AbortSignal } }).fiber
+  const fiber = (ctx as { fiber?: { isLive?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
   let opened: Domain<typeof OUTPUT_STYLE_DOMAIN> | undefined
   ctx.effect(() => () => { void opened?.close() }, 'dsh-output-styles: storage domain close')
   const domain = await storageDomain.open(OUTPUT_STYLE_DOMAIN)
-  if (ctx.fiber.uid === null || fiber?.signal?.aborted) {
+  if ((typeof fiber?.isLive === 'boolean' ? !fiber.isLive : ctx.fiber.uid === null) || fiber?.signal?.aborted) {
     await domain.close()
     return
   }
@@ -660,10 +660,42 @@ export function parseExportInput(rawInput: unknown): ExportInput {
 /** Approval outcome vocabulary, structural (mirrors the approval seam without importing it). */
 type ApprovalOutcome = 'allowed-once' | 'rejected' | 'cancelled' | 'unavailable'
 
+/** Cached detection of whether the host runs DSH >= 0.4.1-0 (requires `FsWriteOptions`). */
+let cachedUsesWriteOptions: Promise<boolean> | undefined
+
+function isAtLeast041(version: string): boolean {
+  const match = /^v?(\d+)\.(\d+)\.(\d+)/.exec(version.trim())
+  if (match === null) return false
+  const major = Number(match[1])
+  const minor = Number(match[2])
+  const patch = Number(match[3])
+  return major > 0 || minor > 4 || (minor === 4 && patch >= 1)
+}
+
+async function hostUsesFsWriteOptions(): Promise<boolean> {
+  const envVersion = process.env.DSH_RUNTIME_VERSION
+  if (typeof envVersion === 'string' && envVersion.trim().length > 0) {
+    return isAtLeast041(envVersion)
+  }
+  if (cachedUsesWriteOptions === undefined) {
+    cachedUsesWriteOptions = (async () => {
+      try {
+        const bootSpec = '@deepseek-ai/dsh-app-boot'
+        const mod = (await import(bootSpec)) as { getDshRuntimeVersion?: () => string | undefined }
+        const ver = typeof mod.getDshRuntimeVersion === 'function' ? mod.getDshRuntimeVersion() : undefined
+        return typeof ver === 'string' ? isAtLeast041(ver) : false
+      } catch {
+        return false
+      }
+    })()
+  }
+  return cachedUsesWriteOptions
+}
+
 /** Structural slice of the DSH filesystem service the save path uses. */
 export interface ExportFileSystem {
   resolve(path: string, opts?: { cwd?: string; signal?: AbortSignal }): Promise<unknown>
-  writeText(target: unknown, content: string): Promise<unknown>
+  writeText(target: unknown, content: string, options?: unknown, signal?: AbortSignal): Promise<unknown>
 }
 
 /** Structural slice of the DSH approval service the save path uses. */
@@ -756,6 +788,10 @@ export async function saveExportFile(
   if (cwd !== undefined) resolveOpts.cwd = cwd
   if (signal !== undefined) resolveOpts.signal = signal
   const target = await fs.resolve(path, Object.keys(resolveOpts).length === 0 ? undefined : resolveOpts)
-  await fs.writeText(target, content)
+  if (await hostUsesFsWriteOptions()) {
+    await fs.writeText(target, content, { createMode: 0o644 }, signal)
+  } else {
+    await fs.writeText(target, content)
+  }
   return { kind: 'written', path }
 }
