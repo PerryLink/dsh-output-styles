@@ -23,7 +23,7 @@ dsh plugin --profile web add dsh-output-styles
 
 ### 装完后第一句试试
 
-> 使用 dsh-output-styles 对当前工作区执行一次快速检查并输出结构化摘要。
+> 输入 `/style` 打开输出风格选择器，或直接输入 `/style concise` 切换当前会话为简洁回复模式。
 
 ## 简介
 
@@ -90,8 +90,8 @@ dsh plugin --profile web add dsh-output-styles
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 协议 `harness-profile` · 许可证 `Apache-2.0`
-<!-- automd:compat -->
+DSH `>=0.4.0-rc.1 <0.5.0-0`（已对齐 `0.4.1-alpha.1` 与 PTC 默认模式）· Node `^24.22.3 || >=26.13.1` · 协议 `harness-profile` · 许可证 `Apache-2.0` · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
+<!-- /automd:compat -->
 
 ## 扩展与进阶
 
@@ -120,3 +120,4 @@ pnpm run check
 基于 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->

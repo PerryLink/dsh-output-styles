@@ -91,6 +91,8 @@ export function installInvariant(facts: InvariantFacts): InvariantInstaller {
     })
 
     ctx.on('session/event', (session: Session, event: SessionEvent) => {
+      const f = (ctx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+      if (f?.isDisposed || f?.signal?.aborted) return
       if (event.type === 'command/run'
         && event.data.name === STYLE_COMMAND
         && event.data.args !== undefined) {

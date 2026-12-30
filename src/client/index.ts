@@ -96,10 +96,14 @@ function optionsOf(view: StyleSelectionView, t: TranslateNS<typeof NS>): SelectO
  * @param ctx - client root context.
  */
 export function apply(ctx: ClientContext): void {
+  const parentFiber = (ctx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (parentFiber?.isDisposed || parentFiber?.signal?.aborted) return
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-output-styles: style dictionaries')
   const t = ctx.locale.bind(NS)
 
   ctx.inject(['commandUi', 'remote', 'remote:commands', 'sessions'], (scope: ClientContext) => {
+    const scopeFiber = (scope as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || scopeFiber?.isDisposed || scopeFiber?.signal?.aborted) return
     const commandUi = scope.get('commandUi') as CommandUiContract
     // The client sessions service is read through the local structural
     // contract above: its owner package changed across harness lines while

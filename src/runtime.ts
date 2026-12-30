@@ -275,6 +275,8 @@ function viewStyleSelection(runtime: OutputStyleRuntime, state: StyleFoldState, 
  * @param config - configuration resolved by Cordis from the exported schema.
  */
 export async function apply(ctx: Context, config: Config): Promise<void> {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; isLive?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || (typeof fiber?.isLive === 'boolean' ? !fiber.isLive : fiber?.uid === null) || fiber?.signal?.aborted) return
   // Defense for direct (non-Loader) callers: the declared inject makes this
   // present in any composition, so the guard only reports programmer error.
   const storageDomain = ctx.get('storageDomain') as DomainFacility | undefined
@@ -334,11 +336,10 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // closes the handle immediately instead of leaking it into a disposed
   // effect registration (which would throw INACTIVE_EFFECT and lose the
   // close forever).
-  const fiber = (ctx as { fiber?: { isLive?: boolean; uid?: number | null; signal?: AbortSignal } }).fiber
   let opened: Domain<typeof OUTPUT_STYLE_DOMAIN> | undefined
   ctx.effect(() => () => { void opened?.close() }, 'dsh-output-styles: storage domain close')
   const domain = await storageDomain.open(OUTPUT_STYLE_DOMAIN)
-  if ((typeof fiber?.isLive === 'boolean' ? !fiber.isLive : ctx.fiber.uid === null) || fiber?.signal?.aborted) {
+  if (fiber?.isDisposed || (typeof fiber?.isLive === 'boolean' ? !fiber.isLive : ctx.fiber.uid === null) || fiber?.signal?.aborted) {
     await domain.close()
     return
   }
@@ -351,7 +352,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   if (resolved.watchStyles) {
     let timer: NodeJS.Timeout | undefined
     const reload = (): void => {
-      if (fiber?.signal?.aborted) return
+      if (fiber?.isDisposed || fiber?.signal?.aborted) return
       try {
         const next = loadStyleLibrary(
           resolved.stylesDirs,
@@ -404,7 +405,10 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // ignored) rather than resolving to a dangling directive. Setting it is
   // consequently a no-op; the value that would break the load is caught by the
   // `defaultStyle ... names no style` check above, which runs at load time.
+  const parentFiber = (ctx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
   ctx.inject(['settings'], (settingsCtx) => {
+    const sFiber = (settingsCtx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || sFiber?.isDisposed || sFiber?.signal?.aborted) return
     settingsCtx.effect(() => settingsCtx.settings.configure({ auto: false }, ctx.fiber))
     runtime.setProjectDefault(() => {
       const next = live.defaultStyle.get()
@@ -435,6 +439,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
     // contributions resolve (tools, contexts, and variables still assemble),
     // then swaps in a single style section.
     ctx.on('system-prompt/assemble', async (_assembly: PromptAssembly, context: AssembleContext, next) => {
+      if (parentFiber?.isDisposed || parentFiber?.signal?.aborted) return next()
       const out = await next()
       const agent = context.agent
       if (agent === undefined) return out
@@ -452,6 +457,8 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // without it stay unaffected). The registry logs `command/run` with the
   // verbatim input, so every switch is reconstructable from the session log.
   ctx.inject(['commands'], (commandCtx) => {
+    const cmdFiber = (commandCtx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || cmdFiber?.isDisposed || cmdFiber?.signal?.aborted) return
     commandCtx.commands.register({
       name: STYLE_COMMAND,
       description: 'Switch the model output style for this session',
@@ -484,6 +491,8 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // session log so the Web UI can show the current style without reading the
   // domain. Activates only when a projection registry is composed.
   ctx.inject(['sessionProjections'], (projectionCtx) => {
+    const projFiber = (projectionCtx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || projFiber?.isDisposed || projFiber?.signal?.aborted) return
     projectionCtx.sessionProjections.register<'style', StyleFoldState>({
       key: 'style',
       stateSchema: styleFoldStateSchema,
@@ -504,6 +513,8 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // disposer is the only unregistration path: hold it on this inject scope's
   // fiber.
   ctx.inject(['invariants'], (invariantCtx) => {
+    const invFiber = (invariantCtx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || invFiber?.isDisposed || invFiber?.signal?.aborted) return
     const registry = invariantCtx.get('invariants') as InvariantRegistry | undefined
     if (registry === undefined) return
     const facts: InvariantFacts = {
@@ -551,6 +562,7 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // normalization the load used, so the live rule table can never drift from
   // what a fresh load of the same Config would produce.
   ctx.on('loader/volatile-update', () => {
+    if (parentFiber?.isDisposed || parentFiber?.signal?.aborted) return
     adoptRules(resolveConfig(live, DEFAULT_STYLES_DIR).rules)
   })
 
@@ -564,6 +576,8 @@ export async function apply(ctx: Context, config: Config): Promise<void> {
   // service fails loudly).
   if (resolved.enableExport) {
     ctx.inject(['commands'], (commandCtx) => {
+      const cmdFiber = (commandCtx as unknown as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+      if (parentFiber?.isDisposed || parentFiber?.signal?.aborted || cmdFiber?.isDisposed || cmdFiber?.signal?.aborted) return
       commandCtx.commands.register({
         name: 'transcript',
         description: 'Export this session as Markdown or HTML (renderer-aware)',
@@ -660,36 +674,60 @@ export function parseExportInput(rawInput: unknown): ExportInput {
 /** Approval outcome vocabulary, structural (mirrors the approval seam without importing it). */
 type ApprovalOutcome = 'allowed-once' | 'rejected' | 'cancelled' | 'unavailable'
 
-/** Cached detection of whether the host runs DSH >= 0.4.1-0 (requires `FsWriteOptions`). */
-let cachedUsesWriteOptions: Promise<boolean> | undefined
+/** Cached resolved DSH >= 0.4.1-alpha.1 result (only cached on verified version, never on lookup failure). */
+let cachedUsesWriteOptions: boolean | undefined
 
-function isAtLeast041(version: string): boolean {
-  const match = /^v?(\d+)\.(\d+)\.(\d+)/.exec(version.trim())
-  if (match === null) return false
-  const major = Number(match[1])
-  const minor = Number(match[2])
-  const patch = Number(match[3])
-  return major > 0 || minor > 4 || (minor === 4 && patch >= 1)
+function parseSemver(version: string): { major: number; minor: number; patch: number; pre: readonly (number | string)[] } | null {
+  const m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(version.trim())
+  if (m === null) return null
+  const pre = m[4] === undefined
+    ? []
+    : m[4].split('.').map((p) => (/^\d+$/.test(p) ? Number(p) : p))
+  return { major: Number(m[1]), minor: Number(m[2]), patch: Number(m[3]), pre }
+}
+
+/** Strict SemVer comparison: true iff `version >= 0.4.1-alpha.1` (distinguishes `0.4.1-alpha.0 < 0.4.1-alpha.1 < 0.4.1`). */
+function isAtLeast041Alpha1(version: string): boolean {
+  const v = parseSemver(version)
+  if (v === null) return false
+  if (v.major !== 0) return v.major > 0
+  if (v.minor !== 4) return v.minor > 4
+  if (v.patch !== 1) return v.patch > 1
+  if (v.pre.length === 0) return true
+  const floor: readonly (number | string)[] = ['alpha', 1]
+  const len = Math.max(v.pre.length, floor.length)
+  for (let i = 0; i < len; i++) {
+    if (i >= v.pre.length) return false
+    if (i >= floor.length) return true
+    const a = v.pre[i]!
+    const b = floor[i]!
+    if (a === b) continue
+    if (typeof a === 'number' && typeof b === 'number') return a > b
+    if (typeof a === 'number') return false
+    if (typeof b === 'number') return true
+    return a > b
+  }
+  return true
 }
 
 async function hostUsesFsWriteOptions(): Promise<boolean> {
   const envVersion = process.env.DSH_RUNTIME_VERSION
   if (typeof envVersion === 'string' && envVersion.trim().length > 0) {
-    return isAtLeast041(envVersion)
+    return isAtLeast041Alpha1(envVersion)
   }
-  if (cachedUsesWriteOptions === undefined) {
-    cachedUsesWriteOptions = (async () => {
-      try {
-        const bootSpec = '@deepseek-ai/dsh-app-boot'
-        const mod = (await import(bootSpec)) as { getDshRuntimeVersion?: () => string | undefined }
-        const ver = typeof mod.getDshRuntimeVersion === 'function' ? mod.getDshRuntimeVersion() : undefined
-        return typeof ver === 'string' ? isAtLeast041(ver) : false
-      } catch {
-        return false
-      }
-    })()
+  if (cachedUsesWriteOptions !== undefined) return cachedUsesWriteOptions
+  try {
+    const bootSpec = '@deepseek-ai/dsh-app-boot'
+    const mod = (await import(bootSpec)) as { getDshRuntimeVersion?: () => string | undefined }
+    const ver = typeof mod.getDshRuntimeVersion === 'function' ? mod.getDshRuntimeVersion() : undefined
+    if (typeof ver === 'string' && ver.trim().length > 0) {
+      cachedUsesWriteOptions = isAtLeast041Alpha1(ver)
+      return cachedUsesWriteOptions
+    }
+  } catch {
+    // Do not poison cache with false under pnpm strict isolation.
   }
-  return cachedUsesWriteOptions
+  return false
 }
 
 /** Structural slice of the DSH filesystem service the save path uses. */
@@ -790,6 +828,8 @@ export async function saveExportFile(
   const target = await fs.resolve(path, Object.keys(resolveOpts).length === 0 ? undefined : resolveOpts)
   if (await hostUsesFsWriteOptions()) {
     await fs.writeText(target, content, { createMode: 0o644 }, signal)
+  } else if (signal !== undefined) {
+    await fs.writeText(target, content, undefined, signal)
   } else {
     await fs.writeText(target, content)
   }
